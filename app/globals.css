@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bb-bg: #000000;
+  --bb-bg-alt: #0a0a0a;
+  --bb-bg-row: #111111;
+  --bb-bg-hover: #1a1a1a;
+  --bb-border: #333333;
+  --bb-green: #00FF00;
+  --bb-amber: #FF8C00;
+  --bb-red: #FF0000;
+  --bb-blue: #4488FF;
+  --bb-white: #FFFFFF;
+  --bb-muted: #888888;
+  --bb-muted-2: #555555;
+  --bb-cyan: #00DDDD;
+  --bb-yellow: #FFDD00;
+  --font-mono: 'SF Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace;
+}
+
+html, body {
+  background-color: var(--bb-bg);
+  color: var(--bb-white);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.25;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Thin scrollbars everywhere */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #111111; }
+::-webkit-scrollbar-thumb { background: #333333; border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: #555555; }
+
+/* Price flash animation */
+@keyframes flash-green { 0% { background-color: rgba(0, 255, 0, 0.3); } 100% { background-color: transparent; } }
+@keyframes flash-red { 0% { background-color: rgba(255, 0, 0, 0.3); } 100% { background-color: transparent; } }
+.flash-positive { animation: flash-green 0.3s ease-out; }
+.flash-negative { animation: flash-red 0.3s ease-out; }
